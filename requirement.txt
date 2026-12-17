@@ -2,3 +2,6 @@ dotenv
 langgraph
 pydantic
 langchain_groq
+streamlit
+langchain_community
+langchain

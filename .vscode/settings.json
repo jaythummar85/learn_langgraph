@@ -5,6 +5,10 @@
         "groq",
         "langchain",
         "langgraph",
-        "pydantic"
-    ]
+        "pydantic",
+        "qwen",
+        "Serper",
+        "streamlit"
+    ],
+    "python.terminal.useEnvFile": true
 }

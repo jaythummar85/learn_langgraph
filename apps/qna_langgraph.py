@@ -8,6 +8,7 @@ from langgraph.graph import START, END, StateGraph
 from langgraph.checkpoint.memory import MemorySaver
 from pydantic import BaseModel
 
+import streamlit as st
 
 # LLM
 llm = ChatGroq(model="openai/gpt-oss-20b")
@@ -47,3 +48,21 @@ while True:
     # So we can't access it like resp.messages[-1].content, instead we need to access it like resp["messages"][-1].content
     print(f"Bot: {resp["messages"][-1].content}")
     
+    
+# # Chat Bot with Streamlit
+# st.subheader("LangGraph QnA Bot")
+
+# history = graph.get_state(memory_config)
+# print("history", history.values)
+# # for history_item in history.messages:
+# #     print("history item", history_item)
+
+# user_input = st.chat_input("Ask me anything...")
+# if user_input:
+#     st.chat_message("user").markdown(user_input)
+#     # resp = graph.invoke({"messages": [{"role": "user", "content": user_input}]}, memory_config)
+#     with st.chat_message("ai"):
+#         with st.spinner("Thinking..."):
+#             resp = graph.invoke({"messages": [{"role": "user", "content": user_input}]}, memory_config)
+#             ai_response = resp["messages"][-1].content
+#             st.markdown(ai_response)
